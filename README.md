@@ -2,8 +2,6 @@
 
 Tasktab is a premium, state-of-the-art SaaS task management platform designed for modern teams. It combines high-performance task tracking with a stunning, glassmorphic UI and intuitive interactions.
 
-![Tasktab Preview](https://via.placeholder.com/800x400?text=Tasktab+Dashboard+Preview)
-
 ## 🚀 Features
 
 ### 📋 Advanced Kanban Board
