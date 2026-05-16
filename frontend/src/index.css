@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-dark-bg: #0f172a;
+  --color-dark-surface: #1e293b;
+  --color-dark-border: #334155;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased transition-colors duration-500;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(200, 100%, 94%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(210, 100%, 95%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(220, 100%, 96%, 1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(190, 100%, 92%, 1) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(220, 40%, 10%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(240, 40%, 12%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(230, 40%, 15%, 1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(250, 40%, 10%, 1) 0px, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:hover:shadow-[0_12px_40px_rgb(0,0,0,0.3)] transition-all duration-300;
+  }
+  .glass-dark {
+    @apply bg-slate-800/80 backdrop-blur-xl border border-slate-700/50 shadow-xl;
+  }
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-xl transition-all duration-300 shadow-[0_4px_14px_0_rgb(2,132,199,0.39)] hover:shadow-[0_6px_20px_rgba(2,132,199,0.23)] hover:-translate-y-0.5 font-medium flex items-center justify-center gap-2 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl transition-all duration-300 shadow-sm hover:shadow font-medium flex items-center justify-center gap-2 active:scale-95;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-200/60 dark:border-slate-700/60 text-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 outline-none transition-all duration-300 shadow-sm hover:bg-white dark:hover:bg-slate-900;
+  }
+}
